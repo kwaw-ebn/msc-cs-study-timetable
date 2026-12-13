@@ -109,11 +109,21 @@ for(let date=new Date(start),i=0;date<=end;date.setUTCDate(date.getUTCDate()+1))
  }
 }
 const fmt=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
-const today=new Date();const now=today.getTime();
-const upcoming=events.find(e=>new Date(Date.UTC(e.date.getUTCFullYear(),e.date.getUTCMonth(),e.date.getUTCDate(),21,30)).getTime()>now);
+// The calendar and the next-session card share the same events array.
 const nextCourse=document.getElementById("nextCourse"),nextDate=document.getElementById("nextDate"),nextTime=document.getElementById("nextTime");
-if(upcoming){nextCourse.textContent=upcoming.course.name;nextDate.textContent=" "+fmt.format(upcoming.date);nextTime.textContent=" 8:00–9:30 PM GMT";}
-else{nextCourse.textContent="The scheduled term has ended";nextDate.textContent="Last session: 25 February 2027";nextTime.textContent="See the timetable archive below."}
+let now=Date.now(),upcoming=null;
+function getUpcoming(timestamp){return events.find(e=>Date.UTC(e.date.getUTCFullYear(),e.date.getUTCMonth(),e.date.getUTCDate(),21,30)>timestamp)||null;}
+function refreshNextSession(){
+ now=Date.now();
+ const previous=upcoming?upcoming.date.getTime():null;
+ upcoming=getUpcoming(now);
+ if(upcoming){nextCourse.textContent=upcoming.course.name;nextDate.textContent=fmt.format(upcoming.date);nextTime.textContent="8:00–9:30 PM GMT";}
+ else{nextCourse.textContent="The scheduled term has ended";nextDate.textContent="Last session: 25 February 2027";nextTime.textContent="See the timetable archive below.";}
+ if(previous!==(upcoming?upcoming.date.getTime():null)){
+   updateTeamsLink();
+   if(typeof selected!=="undefined")render(selected);
+ }
+}
 const legend=document.getElementById("legend");courses.forEach(c=>{let row=document.createElement("div"),dot=document.createElement("i"),txt=document.createElement("span");dot.style.background=c.color;txt.textContent=c.name;row.append(dot,txt);legend.append(row)});
 let selected="dec";
 const monthSpecs={dec:{year:2026,month:11,label:"December 2026"},jan:{year:2027,month:0,label:"January 2027"},feb:{year:2027,month:1,label:"February 2027"}};
@@ -126,7 +136,14 @@ document.getElementById("calPrev").addEventListener("click",()=>{const keys=["de
 function render(month){selected=month;renderCalendar(month);const year=month==="dec"?2026:2027,m=month==="dec"?11:month==="jan"?0:1;document.querySelectorAll(".tab").forEach(b=>{let current=b.dataset.month===month;b.setAttribute("aria-selected",String(current));b.tabIndex=current?0:-1;});const list=document.getElementById("sessions");list.setAttribute("aria-labelledby","tab-"+month);list.replaceChildren();events.filter(e=>e.date.getUTCFullYear()===year&&e.date.getUTCMonth()===m).forEach(e=>{const item=document.createElement("article");item.className="session";const sessionEnd=Date.UTC(e.date.getUTCFullYear(),e.date.getUTCMonth(),e.date.getUTCDate(),21,30);if(sessionEnd<now)item.classList.add("past");if(upcoming&&e.date.getTime()===upcoming.date.getTime())item.classList.add("today");const day=document.createElement("div");day.className="date";const number=document.createElement("strong");number.textContent=String(e.date.getUTCDate()).padStart(2,"0");const weekday=document.createElement("small");weekday.textContent=e.date.getUTCDay()===2?"TUE":"THU";day.append(number,weekday);const info=document.createElement("div");info.className="course";const name=document.createElement("strong");name.textContent=e.course.name;const time=document.createElement("small");time.textContent="8:00–9:30 PM GMT";info.append(name,time);const dot=document.createElement("div");dot.className="dot";dot.style.background=e.course.color;item.append(day,info,dot);list.append(item)});}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>render(b.dataset.month)));
 document.querySelector(".tabs").addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();const buttons=[...document.querySelectorAll(".tab")],idx=buttons.findIndex(b=>b.dataset.month===selected);const next=buttons[(idx+(e.key==="ArrowRight"?1:buttons.length-1))%buttons.length];render(next.dataset.month);next.focus()});
-render("dec");updateTeamsLink();
+const currentDate=new Date();
+const initialMonth=currentDate.getUTCFullYear()===2027&&currentDate.getUTCMonth()===0?"jan":currentDate.getUTCFullYear()===2027&&currentDate.getUTCMonth()===1?"feb":"dec";
+render(initialMonth);
+refreshNextSession();
+// Re-evaluate the upcoming session even if members leave the page open.
+setInterval(refreshNextSession,60000);
+window.addEventListener("focus",refreshNextSession);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshNextSession();});
 document.getElementById("calendarBtn").addEventListener("click",()=>{if(!upcoming)return alert("There are no upcoming scheduled sessions.");const d=upcoming.date.toISOString().slice(0,10).replaceAll("-","");const url=new URL("https://calendar.google.com/calendar/render");url.searchParams.set("action","TEMPLATE");url.searchParams.set("text","MSc CS: "+upcoming.course.name);url.searchParams.set("dates",d+"T200000Z/"+d+"T213000Z");url.searchParams.set("details","Group study session. Ghana time (GMT).");window.open(url.toString(),"_blank","noopener,noreferrer")});
 document.getElementById("shareBtn").addEventListener("click",async()=>{const info={title:document.title,url:location.href};if(navigator.share){try{await navigator.share(info)}catch(e){if(e.name!=="AbortError")alert("Unable to share.")}}else if(navigator.clipboard&&location.protocol==="https:"){try{await navigator.clipboard.writeText(location.href);alert("Timetable link copied.")}catch(e){prompt("Copy timetable link:",location.href)}}else{prompt("Copy timetable link:",location.href)}});
 </script>
