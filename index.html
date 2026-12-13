@@ -24,7 +24,7 @@ main{max-width:980px;margin:-43px auto 55px;padding:0 16px}.panel{background:whi
 <section class="panel"><div class="section-head"><h2>Study schedule</h2><span class="muted">3-week rotation</span></div><div class="tabs" role="tablist" aria-label="Choose month"><button class="tab" role="tab" id="tab-dec" aria-controls="sessions" aria-selected="true" data-month="dec">December</button><button class="tab" role="tab" id="tab-jan" aria-controls="sessions" aria-selected="false" data-month="jan">January</button><button class="tab" role="tab" id="tab-feb" aria-controls="sessions" aria-selected="false" data-month="feb">February</button></div><div class="sessions" id="sessions" role="tabpanel" aria-labelledby="tab-dec"></div><div class="actions"><button class="action" id="calendarBtn">Add next session to calendar</button><button class="action" id="shareBtn">Share timetable</button></div></section>
 </div><aside>
 <section class="panel"><h2>At a glance</h2><div class="stats" style="margin-top:15px"><div class="stat"><strong>22</strong><span>Sessions</span></div><div class="stat"><strong>33</strong><span>Hours</span></div><div class="stat"><strong>6</strong><span>Study areas</span></div></div><p class="footnote">Regular sessions run for 90 minutes. Times are in Ghana Mean Time (GMT/UTC).</p></section>
-<section class="panel"><div class="section-head"><h2>Emergency meetings</h2><span aria-hidden="true">📣</span></div><div id="notice" class="notice" aria-live="polite"></div><p class="footnote">Emergency meetings may be added for urgent assignments, group work, presentations or exam preparation. Check the group chat for confirmation.</p></section>
+<section class="panel"><div class="section-head"><h2>Emergency meetings</h2><span aria-hidden="true"></span></div><div id="notice" class="notice" aria-live="polite"></div><p class="footnote">Emergency meetings may be added for urgent assignments, group work, presentations or exam preparation. Check the group chat for confirmation.</p></section>
 <section class="panel"><h2>Our courses</h2><div id="legend" class="legend" style="margin-top:15px"></div></section>
 </aside></div>
 <footer>Learn together · Grow together · Excel together</footer>
@@ -54,7 +54,7 @@ const fmt=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"l
 const today=new Date();const now=today.getTime();
 const upcoming=events.find(e=>new Date(Date.UTC(e.date.getUTCFullYear(),e.date.getUTCMonth(),e.date.getUTCDate(),21,30)).getTime()>now);
 const nextCourse=document.getElementById("nextCourse"),nextDate=document.getElementById("nextDate"),nextTime=document.getElementById("nextTime");
-if(upcoming){nextCourse.textContent=upcoming.course.name;nextDate.textContent="📅 "+fmt.format(upcoming.date);nextTime.textContent="🕗 8:00–9:30 PM GMT";}
+if(upcoming){nextCourse.textContent=upcoming.course.name;nextDate.textContent=" "+fmt.format(upcoming.date);nextTime.textContent=" 8:00–9:30 PM GMT";}
 else{nextCourse.textContent="The scheduled term has ended";nextDate.textContent="Last session: 25 February 2027";nextTime.textContent="See the timetable archive below."}
 document.getElementById("notice").replaceChildren();
 const n=document.getElementById("notice"),h=document.createElement("strong"),p=document.createElement("span");h.textContent=emergency.title;p.textContent=[emergency.date,emergency.time,emergency.details].filter(Boolean).join(" · ");n.append(h,p);if(emergency.active){n.style.borderLeftColor="#d44b45";}
