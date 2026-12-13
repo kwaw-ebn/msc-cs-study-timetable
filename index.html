@@ -33,13 +33,35 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:#f6
 @media(max-width:760px){.topbar{padding:0 17px}.topbar-inner{height:68px}.brand{min-width:0}.brand strong{font-size:.78rem}.topnav{display:none}.nav-join{margin-left:auto;padding:10px 12px;font-size:.73rem}.dashboard{padding:23px 15px 12px}.welcome{align-items:flex-start;margin-bottom:19px}.welcome h1{font-size:2rem}.semester-chip{display:none}.hero-grid,.content-grid{grid-template-columns:1fr;gap:14px}.feature-card,.overview-card{padding:21px}.feature-card h2{font-size:1.55rem}.main-column,.side-column{gap:14px}.panel{padding:19px}.calendar-cell{min-height:65px}.side-column{grid-template-columns:1fr 1fr}.resources-panel{grid-column:1/-1}.topbar-inner{max-width:100%}}
 @media(max-width:540px){.brand strong{max-width:150px;line-height:1.2}.brand small{font-size:.52rem}.brand-icon{width:36px;height:36px}.dashboard{padding:20px 11px}.welcome h1{font-size:1.82rem}.feature-meta{gap:6px}.feature-card .teams-bar{flex-wrap:wrap}.feature-hint{width:100%}.side-column{grid-template-columns:1fr}.panel{padding:17px}.calendar-grid{gap:4px}.calendar-cell{min-height:61px;padding:5px 3px}.calendar-cell .mini{font-size:.53rem;-webkit-line-clamp:3}.calendar-cell .num{font-size:.72rem}.actions{gap:7px}.action{font-size:.73rem}.overview-card .stats{margin-top:18px}footer{flex-direction:column;align-items:center;text-align:center}}
 @media print{.topbar,.actions,.nav-join{display:none!important}.dashboard{padding:0}.feature-card{color:#17364a;background:#fff}.feature-label,.feature-meta{color:#17364a}.panel,.overview-card,.feature-card{box-shadow:none;break-inside:avoid}body{background:white}}
+
+/* Announcements editor and community links */
+.community-panel{background:linear-gradient(155deg,#f2fcf6,#fff 82%);border-color:#d9ecde}
+.community-panel h2{font-size:1.25rem;margin:8px 0 6px}.community-panel .section-sub{line-height:1.6;margin-bottom:16px}
+.whatsapp-link{display:flex;justify-content:space-between;align-items:center;border-radius:10px;background:#167c4c;color:white;text-decoration:none;font-weight:800;font-size:.82rem;padding:13px 15px}
+.whatsapp-link:hover{background:#0f633b}
+.announce-editor{margin-top:15px;background:#f7fafb;border:1px solid #e4edf0;border-radius:12px;padding:15px}
+.announce-editor[hidden]{display:none}.announce-editor h3{font-size:.95rem;margin:0;color:#264657}
+.announce-editor form{display:grid;gap:12px;margin-top:14px}
+.announce-editor label{display:grid;gap:6px;font-size:.77rem;font-weight:750;color:#506978}
+.announce-editor input,.announce-editor select,.announce-editor textarea{min-width:0;width:100%;border:1px solid #cbdce2;border-radius:9px;padding:11px 10px;background:white;color:#213e50;font:inherit;font-weight:450;font-size:.84rem}
+.announce-editor textarea{resize:vertical;line-height:1.5}
+.announce-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#announceToggle{margin-top:14px;width:100%}
+#notice{background:#fffaf0;border:1px solid #f6e9ce;border-radius:10px;padding:13px}
+.notice-entry{padding:10px 0;line-height:1.55;border-bottom:1px solid #e8dac2}
+.notice-entry:last-child{border-bottom:0}
+.notice-entry strong{display:block;font-size:.84rem;color:#554522}
+.notice-entry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0;color:#765f45;font-size:.77rem}
+.notice-entry a{font-size:.74rem;color:#13797a;font-weight:750}
+.announce-placeholder{margin:0;font-size:.79rem;line-height:1.6;color:#806b51}
+@media(max-width:450px){.announce-fields{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="site-shell">
 <header class="topbar"><div class="topbar-inner">
   <a class="brand" href="#top" aria-label="MSc Computer Science Study Hub home"><span class="brand-icon">CS</span><span><strong>MSc Computer Science</strong><small>GROUP STUDY HUB</small></span></a>
-  <nav class="topnav" aria-label="Main navigation"><a href="#schedule">Schedule</a><a href="#calendar">Calendar</a><a href="#resources">Resources</a><a href="#announcements">Updates</a></nav>
+  <nav class="topnav" aria-label="Main navigation"><a href="#schedule">Schedule</a><a href="#calendar">Calendar</a><a href="#resources">Resources</a><a href="#announcements">Updates</a><a href="#community">WhatsApp</a></nav>
   <a class="nav-join" href="https://teams.microsoft.com/meet/3277070358501817?p=VNFhhyAJe0l0jJbDIm" target="_blank" rel="noopener noreferrer">↗ Join meeting</a>
 </div></header>
 <main id="top" class="dashboard">
@@ -58,7 +80,8 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:#f6
    </div>
    <aside class="side-column">
      <section class="panel resources-panel" id="resources"><div class="resource-icon" aria-hidden="true">▤</div><span class="overline">LEARNING LIBRARY</span><h2>Study resources</h2><p>Lecture notes, slides, assignments, research materials and past questions in one shared folder.</p><a class="resource-link" href="https://drive.google.com/drive/folders/1kgD3QC9Ut_qNlSemgZDU-pf0WekXAM4A?usp=sharing" target="_blank" rel="noopener noreferrer">Browse Google Drive <span aria-hidden="true">↗</span></a><p class="footnote">Access is controlled by the Google Drive folder owner.</p></section>
-     <section class="panel announcement-panel" id="announcements"><div class="section-head"><div><span class="overline">GROUP UPDATES</span><h2>Announcements</h2></div><span class="soft-icon" aria-hidden="true">♧</span></div><div id="notice" class="notice" aria-live="polite"></div><p class="footnote">Urgent assignments, changes and emergency meetings will be posted here. Confirm details in the group chat.</p></section>
+     <section class="panel announcement-panel" id="announcements"><div class="section-head"><div><span class="overline">GROUP UPDATES</span><h2>Announcements</h2></div><span class="soft-icon" aria-hidden="true">♧</span></div><div id="notice" class="notice" aria-live="polite">Loading announcements…</div><button class="action" type="button" id="announceToggle" aria-expanded="false" aria-controls="announceEditor">+ Manage announcements</button><div id="announceEditor" class="announce-editor" hidden><h3>Publish a group notice</h3><p class="footnote">Draft here, then sign in to GitHub to publish. Only notices from the repository's authorized maintainers appear on the site.</p><form id="announceForm"><label>Notice type<select id="announceType"><option>Emergency meeting</option><option>Schedule change</option><option>Assignment reminder</option><option>General update</option></select></label><label>Title<input id="announceTitle" required maxlength="120" placeholder="e.g. Urgent research methods discussion"></label><div class="announce-fields"><label>Date (optional)<input id="announceDate" type="date"></label><label>Time (optional)<input id="announceTime" type="time"></label></div><label>Details<textarea id="announceDetails" rows="3" maxlength="3000" required placeholder="Agenda, instructions and important details"></textarea></label><button class="action action-primary" type="submit">Continue to GitHub to publish ↗</button></form><p class="footnote">To edit or withdraw an existing notice, use <a href="https://github.com/kwaw-ebn/msc-cs-study-timetable/issues" target="_blank" rel="noopener noreferrer">Manage published notices ↗</a>. Closing an issue removes its notice from the website.</p></div><p class="footnote">Important updates appear here automatically after publication. Check WhatsApp for immediate notifications.</p></section>
+<section class="panel community-panel" id="community"><span class="overline">STAY CONNECTED</span><h2>Group WhatsApp</h2><p class="section-sub">Announcements, discussions and last-minute coordination with classmates.</p><a class="whatsapp-link" href="https://chat.whatsapp.com/KrYMqPnyjvv4Z2GLA7DT48" target="_blank" rel="noopener noreferrer">↗ Join WhatsApp Group</a><p class="footnote">Group entry is subject to WhatsApp's invitation and administrator settings.</p></section>
      <section class="panel subjects-panel"><div class="section-head"><div><span class="overline">WHAT WE STUDY</span><h2>Course directory</h2></div></div><div id="legend" class="legend"></div></section>
    </aside>
  </div>
@@ -74,13 +97,10 @@ const courses=[
 {name:"Principles of Mobile and Wireless Systems",color:"#0897a9"},
 {name:"Research Methods & Seminar (Group Work)",color:"#cb3985"}
 ];
-// Publish an emergency meeting by changing this object and committing the file.
-// Example: {active:true,title:"Urgent group assignment",date:"2027-01-09",time:"8:00 PM GMT",details:"Meeting link will be shared in WhatsApp."}
 // Paste a real recurring Teams meeting URL between the quotes to activate Join.
 // You can also set a link on a particular session by date, e.g. "2027-01-05": "https://teams.microsoft.com/l/meetup-join/..."
 const teamsMeetingUrl="https://teams.microsoft.com/meet/3277070358501817?p=VNFhhyAJe0l0jJbDIm";
 const meetingLinksByDate={};
-const emergency={active:false,title:"No emergency meeting announced",date:"",time:"",details:"Any additional meetings will be agreed by the group and communicated in advance through WhatsApp."};
 const start=new Date("2026-12-15T00:00:00Z");
 const end=new Date("2027-02-25T00:00:00Z");
 const events=[];
@@ -95,8 +115,18 @@ const upcoming=events.find(e=>new Date(Date.UTC(e.date.getUTCFullYear(),e.date.g
 const nextCourse=document.getElementById("nextCourse"),nextDate=document.getElementById("nextDate"),nextTime=document.getElementById("nextTime");
 if(upcoming){nextCourse.textContent=upcoming.course.name;nextDate.textContent=" "+fmt.format(upcoming.date);nextTime.textContent=" 8:00–9:30 PM GMT";}
 else{nextCourse.textContent="The scheduled term has ended";nextDate.textContent="Last session: 25 February 2027";nextTime.textContent="See the timetable archive below."}
-document.getElementById("notice").replaceChildren();
-const n=document.getElementById("notice"),h=document.createElement("strong"),p=document.createElement("span");h.textContent=emergency.title;p.textContent=[emergency.date,emergency.time,emergency.details].filter(Boolean).join(" · ");n.append(h,p);if(emergency.active){n.style.borderLeftColor="#d44b45";}
+// Public GitHub Issues act as the announcement store for this static website.
+// Only an authorized repository member's open issues with title prefix [Study Notice] appear.
+const repoIssues="https://api.github.com/repos/kwaw-ebn/msc-cs-study-timetable/issues?state=open&per_page=100";
+const issuePrefix="[Study Notice]";
+const noticeRoot=document.getElementById("notice");
+function showNotice(message){noticeRoot.replaceChildren();const msg=document.createElement("p");msg.className="announce-placeholder";msg.textContent=message;noticeRoot.append(msg);}
+function makeNotice(issue){const block=document.createElement("article");block.className="notice-entry";const title=document.createElement("strong");title.textContent=issue.title.slice(issuePrefix.length).trim();const body=document.createElement("p");body.textContent=(issue.body||"").trim();const link=document.createElement("a");link.href=issue.html_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="View notice ↗";block.append(title,body,link);return block;}
+async function loadAnnouncements(){try{const response=await fetch(repoIssues,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});if(!response.ok)throw new Error("GitHub service unavailable");const issues=await response.json();const allowed=["OWNER","MEMBER","COLLABORATOR"];const published=issues.filter(i=>!i.pull_request&&i.title.startsWith(issuePrefix)&&allowed.includes(i.author_association)).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,5);noticeRoot.replaceChildren();if(!published.length){showNotice("No active announcements. Please check the WhatsApp group for urgent updates.");return;}published.forEach(i=>noticeRoot.append(makeNotice(i)));}catch(err){showNotice("Announcements could not be loaded right now. Check the WhatsApp group for the latest information.");}}
+loadAnnouncements();
+const editor=document.getElementById("announceEditor"),toggle=document.getElementById("announceToggle");
+toggle.addEventListener("click",()=>{editor.hidden=!editor.hidden;toggle.setAttribute("aria-expanded",String(!editor.hidden));toggle.textContent=editor.hidden?"+ Manage announcements":"− Close announcement form";});
+document.getElementById("announceForm").addEventListener("submit",e=>{e.preventDefault();const kind=document.getElementById("announceType").value,title=document.getElementById("announceTitle").value.trim(),date=document.getElementById("announceDate").value,time=document.getElementById("announceTime").value,details=document.getElementById("announceDetails").value.trim();if(!title||!details)return;const body=["Type: "+kind,date?"Date: "+date:"",time?"Time: "+time+" GMT":"",details].filter(Boolean).join("\n\n");const url=new URL("https://github.com/kwaw-ebn/msc-cs-study-timetable/issues/new");url.searchParams.set("title",issuePrefix+" "+title);url.searchParams.set("body",body);window.open(url.toString(),"_blank","noopener,noreferrer");});
 const legend=document.getElementById("legend");courses.forEach(c=>{let row=document.createElement("div"),dot=document.createElement("i"),txt=document.createElement("span");dot.style.background=c.color;txt.textContent=c.name;row.append(dot,txt);legend.append(row)});
 let selected="dec";
 const monthSpecs={dec:{year:2026,month:11,label:"December 2026"},jan:{year:2027,month:0,label:"January 2027"},feb:{year:2027,month:1,label:"February 2027"}};
